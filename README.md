@@ -10,7 +10,7 @@ Synthetic data is how small teams get instruction sets, preference pairs, reason
 
 Star counts are a 2026-12-26 snapshot. Entries are grouped by production stage. Always keep seeds, prompts, teacher model versions, filters and licenses so a dataset can be reproduced or removed.
 
-**Snapshot 2026-12-26** · **27 entries** · **5 sections** · **20 GitHub repositories**
+**Snapshot 2026-12-26** · **31 entries** · **5 sections** · **24 GitHub repositories**
 
 ## Pick by constraint
 
@@ -24,6 +24,19 @@ Star counts are a 2026-12-26 snapshot. Entries are grouped by production stage. 
 | Simulate synthetic patients for health IT | [Synthea](https://github.com/synthetichealth/synthea) |
 | Label and review datasets with subject experts | [Argilla](https://github.com/argilla-io/argilla) |
 | Pre-label text data with an LLM | [Autolabel](https://github.com/refuel-ai/autolabel) |
+
+## The AI Builder series
+
+This list is one of six AI Builder collections, covering the layers of building AI systems from local runtimes to autonomous research:
+
+| Collection | Focus |
+| --- | --- |
+| [Agent Memory](https://github.com/Serennity007/awesome-agent-memory) | Memory layers, temporal graphs, benchmarks and papers |
+| [Agent Evals](https://github.com/Serennity007/awesome-agent-evals) | Agent benchmarks, evaluation frameworks and observability |
+| [Local AI](https://github.com/Serennity007/awesome-local-ai) | Inference runtimes, desktop apps, on-device deployment and local tuning |
+| [LLM Reasoning](https://github.com/Serennity007/awesome-llm-reasoning) | Open reasoning models, RLVR, inference-time compute and benchmarks |
+| [AI Scientists](https://github.com/Serennity007/awesome-ai-scientists) | Autonomous research systems, deep research and scientific agents |
+| [Synthetic Data](https://github.com/Serennity007/awesome-synthetic-data) | Generation, curation, open datasets and tabular/health simulation |
 
 ## Contents
 
@@ -47,6 +60,10 @@ Frameworks and recipes that call teacher models, run generation pipelines and em
 | [Stanford Alpaca](https://github.com/tatsu-lab/stanford_alpaca) | Code and data recipe showing how to generate instruction-following examples and fine-tune a model on them. | 30.2k |
 | [Cosmopedia](https://github.com/huggingface/cosmopedia) | Code and generation recipes for a large synthetic textbook corpus used to pretrain small language models. | 581 |
 | [SmolLM](https://github.com/huggingface/smollm) | Model family and data recipes including synthetic and web-curated corpora for small language models. | 4.0k |
+| [Bonito](https://github.com/BatsResearch/bonito) | Lightweight library for turning task-specific text into instruction-tuning datasets from template-based synthetic tasks. | 830 |
+| [Auto-CoT](https://github.com/amazon-science/auto-cot) | Official implementation of Automatic Chain-of-Thought Prompting, which samples diverse questions and generates reasoning chains automatically. | 2.1k |
+| [NeMo Skills](https://github.com/NVIDIA-NeMo/Skills) | NVIDIA's pipelines and recipes for generating synthetic data and improving math, code and tool-use skills; archived reference release. | 1.1k |
+| [OpenThoughts-Agent](https://github.com/open-thoughts/OpenThoughts-Agent) | Open data recipes and infrastructure for generating agent trajectories and training data for AI agents. | 321 |
 
 ## Curation, filtering and quality control
 

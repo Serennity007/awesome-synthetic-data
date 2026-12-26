@@ -13,6 +13,20 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "catalog.json"
 OUTPUTS = {"en": ROOT / "README.md", "zh": ROOT / "README.zh-CN.md"}
 ALLOWED_TYPES = {"repository", "benchmark", "paper", "dataset", "framework", "observability"}
+SERIES = [
+    {"name_en": "Agent Memory", "name_zh": "Agent 记忆", "url": "https://github.com/Serennity007/awesome-agent-memory",
+     "focus_en": "Memory layers, temporal graphs, benchmarks and papers", "focus_zh": "记忆层、时序图谱、基准与论文"},
+    {"name_en": "Agent Evals", "name_zh": "Agent 评测", "url": "https://github.com/Serennity007/awesome-agent-evals",
+     "focus_en": "Agent benchmarks, evaluation frameworks and observability", "focus_zh": "Agent 基准、评测框架与可观测性工具"},
+    {"name_en": "Local AI", "name_zh": "本地 AI", "url": "https://github.com/Serennity007/awesome-local-ai",
+     "focus_en": "Inference runtimes, desktop apps, on-device deployment and local tuning", "focus_zh": "推理运行时、桌面应用、端侧部署与本地微调"},
+    {"name_en": "LLM Reasoning", "name_zh": "LLM 推理", "url": "https://github.com/Serennity007/awesome-llm-reasoning",
+     "focus_en": "Open reasoning models, RLVR, inference-time compute and benchmarks", "focus_zh": "开源推理模型、RLVR 后训练、推理时计算与基准"},
+    {"name_en": "AI Scientists", "name_zh": "AI 科学家", "url": "https://github.com/Serennity007/awesome-ai-scientists",
+     "focus_en": "Autonomous research systems, deep research and scientific agents", "focus_zh": "自主科研系统、深度研究与科研 Agent"},
+    {"name_en": "Synthetic Data", "name_zh": "合成数据", "url": "https://github.com/Serennity007/awesome-synthetic-data",
+     "focus_en": "Generation, curation, open datasets and tabular/health simulation", "focus_zh": "数据生成、治理、开放数据集与表格/医疗模拟"},
+]
 
 
 def load_catalog() -> dict:
@@ -127,6 +141,17 @@ def render(data: dict, lang: str) -> str:
             need = pick["need_zh" if zh else "need_en"]
             lines.append(f"| {need} | [{item['name']}]({item['url']}) |")
         lines.append("")
+
+    lines.extend(["## AI Builder 系列" if zh else "## The AI Builder series", ""])
+    if zh:
+        lines.append("本清单是 AI Builder 六个合集之一，从本地运行到自主科研，覆盖构建 AI 系统的主要层：")
+    else:
+        lines.append("This list is one of six AI Builder collections, covering the layers of building AI systems from local runtimes to autonomous research:")
+    lines.append("")
+    lines.extend(["| 合集 | 关注点 |" if zh else "| Collection | Focus |", "| --- | --- |"])
+    for entry in SERIES:
+        lines.append(f"| [{entry['name_zh' if zh else 'name_en']}]({entry['url']}) | {entry['focus_zh' if zh else 'focus_en']} |")
+    lines.append("")
 
     lines.extend(["## 目录" if zh else "## Contents", ""])
     for section in sections:

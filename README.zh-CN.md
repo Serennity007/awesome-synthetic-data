@@ -10,7 +10,7 @@
 
 Star 数是 2026-12-26 快照，按生产阶段分组。请保存随机种子、提示词、教师模型版本、过滤规则和许可证，让数据集可复现、可撤回。
 
-**快照日期 2026-12-26** · **27 个条目** · **5 个分节** · **20 个 GitHub 仓库**
+**快照日期 2026-12-26** · **31 个条目** · **5 个分节** · **24 个 GitHub 仓库**
 
 ## 按约束选型
 
@@ -24,6 +24,19 @@ Star 数是 2026-12-26 快照，按生产阶段分组。请保存随机种子、
 | 为医疗信息化模拟合成患者 | [Synthea](https://github.com/synthetichealth/synthea) |
 | 让领域专家标注与复核数据 | [Argilla](https://github.com/argilla-io/argilla) |
 | 用 LLM 预标注文本数据 | [Autolabel](https://github.com/refuel-ai/autolabel) |
+
+## AI Builder 系列
+
+本清单是 AI Builder 六个合集之一，从本地运行到自主科研，覆盖构建 AI 系统的主要层：
+
+| 合集 | 关注点 |
+| --- | --- |
+| [Agent 记忆](https://github.com/Serennity007/awesome-agent-memory) | 记忆层、时序图谱、基准与论文 |
+| [Agent 评测](https://github.com/Serennity007/awesome-agent-evals) | Agent 基准、评测框架与可观测性工具 |
+| [本地 AI](https://github.com/Serennity007/awesome-local-ai) | 推理运行时、桌面应用、端侧部署与本地微调 |
+| [LLM 推理](https://github.com/Serennity007/awesome-llm-reasoning) | 开源推理模型、RLVR 后训练、推理时计算与基准 |
+| [AI 科学家](https://github.com/Serennity007/awesome-ai-scientists) | 自主科研系统、深度研究与科研 Agent |
+| [合成数据](https://github.com/Serennity007/awesome-synthetic-data) | 数据生成、治理、开放数据集与表格/医疗模拟 |
 
 ## 目录
 
@@ -47,6 +60,10 @@ Star 数是 2026-12-26 快照，按生产阶段分组。请保存随机种子、
 | [Stanford Alpaca](https://github.com/tatsu-lab/stanford_alpaca) | 代码与数据配方，展示如何生成指令遵循样本并用于模型微调。 | 30.2k |
 | [Cosmopedia](https://github.com/huggingface/cosmopedia) | 大型合成教材语料的代码与生成配方，用于预训练小语言模型。 | 581 |
 | [SmolLM](https://github.com/huggingface/smollm) | 小语言模型系列及数据配方，包含面向小模型的合成与网页整理语料。 | 4.0k |
+| [Bonito](https://github.com/BatsResearch/bonito) | 把任务文本转成指令微调数据的轻量库，通过模板化合成任务生成训练样本。 | 830 |
+| [Auto-CoT](https://github.com/amazon-science/auto-cot) | Automatic Chain-of-Thought Prompting 官方实现：采样多样问题并自动生成推理链。 | 2.1k |
+| [NeMo Skills](https://github.com/NVIDIA-NeMo/Skills) | NVIDIA 的合成数据生成与数学、代码、工具使用技能增强流水线；已归档参考发布。 | 1.1k |
+| [OpenThoughts-Agent](https://github.com/open-thoughts/OpenThoughts-Agent) | 为 AI Agent 生成轨迹与训练数据的开放数据配方和基础设施。 | 321 |
 
 ## 数据治理、过滤与质量控制
 

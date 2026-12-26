@@ -34,6 +34,13 @@ class CatalogTests(unittest.TestCase):
         for lang, path in build.OUTPUTS.items():
             self.assertEqual(path.read_text(encoding="utf-8"), build.render(self.data, lang), path.name)
 
+    def test_readmes_link_the_six_part_series(self) -> None:
+        self.assertEqual(len(build.SERIES), 6)
+        for lang, path in build.OUTPUTS.items():
+            text = path.read_text(encoding="utf-8")
+            for entry in build.SERIES:
+                self.assertIn(entry["url"], text, f"{path.name}: {entry['url']}")
+
     def test_star_formatting(self) -> None:
         self.assertEqual(build.stars(None), "—")
         self.assertEqual(build.stars(916), "916")
