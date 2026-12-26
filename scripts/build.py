@@ -26,6 +26,10 @@ SERIES = [
      "focus_en": "Autonomous research systems, deep research and scientific agents", "focus_zh": "自主科研系统、深度研究与科研 Agent"},
     {"name_en": "Synthetic Data", "name_zh": "合成数据", "url": "https://github.com/Serennity007/awesome-synthetic-data",
      "focus_en": "Generation, curation, open datasets and tabular/health simulation", "focus_zh": "数据生成、治理、开放数据集与表格/医疗模拟"},
+    {"name_en": "Agent Protocols", "name_zh": "Agent 协议", "url": "https://github.com/Serennity007/awesome-agent-protocols",
+     "focus_en": "MCP, A2A, ACP, AG-UI, AP2 specifications, SDKs and frameworks", "focus_zh": "MCP、A2A、ACP、AG-UI、AP2 规范、SDK 与框架"},
+    {"name_en": "Time Series Foundation Models", "name_zh": "时间序列基础模型", "url": "https://github.com/Serennity007/awesome-time-series-foundation-models",
+     "focus_en": "Pretrained forecasters, probabilistic baselines, libraries and benchmarks", "focus_zh": "预训练预测模型、概率基线、工具库与基准"},
 ]
 
 
@@ -144,9 +148,9 @@ def render(data: dict, lang: str) -> str:
 
     lines.extend(["## AI Builder 系列" if zh else "## The AI Builder series", ""])
     if zh:
-        lines.append("本清单是 AI Builder 六个合集之一，从本地运行到自主科研，覆盖构建 AI 系统的主要层：")
+        lines.append("本清单是 AI Builder 八个合集之一，从本地运行、推理与科研，到协议互操作与时间序列基础模型，覆盖构建 AI 系统的主要层：")
     else:
-        lines.append("This list is one of six AI Builder collections, covering the layers of building AI systems from local runtimes to autonomous research:")
+        lines.append("This list is one of eight AI Builder collections, covering the layers of building AI systems from local runtimes and protocols to autonomous research and time-series foundation models:")
     lines.append("")
     lines.extend(["| 合集 | 关注点 |" if zh else "| Collection | Focus |", "| --- | --- |"])
     for entry in SERIES:

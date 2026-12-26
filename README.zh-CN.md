@@ -27,7 +27,7 @@ Star 数是 2026-12-26 快照，按生产阶段分组。请保存随机种子、
 
 ## AI Builder 系列
 
-本清单是 AI Builder 六个合集之一，从本地运行到自主科研，覆盖构建 AI 系统的主要层：
+本清单是 AI Builder 八个合集之一，从本地运行、推理与科研，到协议互操作与时间序列基础模型，覆盖构建 AI 系统的主要层：
 
 | 合集 | 关注点 |
 | --- | --- |
@@ -37,6 +37,8 @@ Star 数是 2026-12-26 快照，按生产阶段分组。请保存随机种子、
 | [LLM 推理](https://github.com/Serennity007/awesome-llm-reasoning) | 开源推理模型、RLVR 后训练、推理时计算与基准 |
 | [AI 科学家](https://github.com/Serennity007/awesome-ai-scientists) | 自主科研系统、深度研究与科研 Agent |
 | [合成数据](https://github.com/Serennity007/awesome-synthetic-data) | 数据生成、治理、开放数据集与表格/医疗模拟 |
+| [Agent 协议](https://github.com/Serennity007/awesome-agent-protocols) | MCP、A2A、ACP、AG-UI、AP2 规范、SDK 与框架 |
+| [时间序列基础模型](https://github.com/Serennity007/awesome-time-series-foundation-models) | 预训练预测模型、概率基线、工具库与基准 |
 
 ## 目录
 
