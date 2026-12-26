@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Validate the catalog and render the English and Chinese README files."""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "catalog.json"
+OUTPUTS = {"en": ROOT / "README.md", "zh": ROOT / "README.zh-CN.md"}
+ALLOWED_TYPES = {"repository", "benchmark", "paper", "dataset", "framework", "observability"}
+
+
+def load_catalog() -> dict:
+    return json.loads(DATA.read_text(encoding="utf-8"))
+
+
+def stars(value: int | None) -> str:
+    if value is None:
+        return "—"
+    if value >= 1000:
+        return f"{value / 1000:.1f}k"
+    return str(value)
+
+
+def slug(text: str) -> str:
+    text = text.strip().lower()
+    text = re.sub(r"[^\w\s-]", "", text)
+    return re.sub(r"\s+", "-", text)
+
+
+def validate(data: dict) -> list[str]:
+    errors: list[str] = []
+    for field in ("repo", "title", "tagline_en", "tagline_zh", "updated", "intro_en", "intro_zh"):
+        if not data.get(field):
+            errors.append(f"missing top-level field: {field}")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(data.get("updated", ""))):
+        errors.append("updated must use YYYY-MM-DD")
+    sections = data.get("sections", [])
+    if len(sections) < 3:
+        errors.append("a curated catalog needs at least three sections")
+    seen_ids: set[str] = set()
+    seen_names: set[str] = set()
+    seen_urls: set[str] = set()
+    for section in sections:
+        sid = section.get("id", "")
+        if not sid or sid in seen_ids:
+            errors.append(f"missing or duplicate section id: {sid!r}")
+        seen_ids.add(sid)
+        for field in ("title_en", "title_zh", "intro_en", "intro_zh"):
+            if not section.get(field):
+                errors.append(f"section {sid}: missing {field}")
+        if not section.get("items"):
+            errors.append(f"section {sid}: empty")
+            continue
+        for item in section["items"]:
+            name = item.get("name", "")
+            if not name or name in seen_names:
+                errors.append(f"missing or duplicate item name: {name!r}")
+            seen_names.add(name)
+            url = item.get("url", "")
+            if not url.startswith("https://"):
+                errors.append(f"{name}: URL must start with https://")
+            if url in seen_urls:
+                errors.append(f"duplicate URL: {url}")
+            seen_urls.add(url)
+            if item.get("type") not in ALLOWED_TYPES:
+                errors.append(f"{name}: invalid type {item.get('type')!r}")
+            for field in ("desc_en", "desc_zh"):
+                if not item.get(field):
+                    errors.append(f"{name}: missing {field}")
+            if "stars" in item and not (item["stars"] is None or isinstance(item["stars"], int)):
+                errors.append(f"{name}: stars must be an integer or null")
+    for pick in data.get("picks", []):
+        if pick.get("pick") not in seen_names:
+            errors.append(f"pick references unknown item: {pick.get('pick')!r}")
+        for field in ("need_en", "need_zh"):
+            if not pick.get(field):
+                errors.append(f"pick {pick.get('pick')!r}: missing {field}")
+    return errors
+
+
+def render(data: dict, lang: str) -> str:
+    zh = lang == "zh"
+    title = data["title"]
+    tagline = data["tagline_zh" if zh else "tagline_en"]
+    intros = data["intro_zh" if zh else "intro_en"]
+    principles = data["principles_zh" if zh else "principles_en"]
+    contributing = data["contributing_zh" if zh else "contributing_en"]
+    switch = "[English](README.md) | [简体中文](README.zh-CN.md)"
+    badge_repo = data["repo"]
+    lines = [
+        f"# {title}",
+        "",
+        switch,
+        "",
+        "[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) "
+        f"![License: MIT](https://img.shields.io/badge/license-MIT-green.svg) "
+        f"![Validate](https://github.com/Serennity007/{badge_repo}/actions/workflows/validate.yml/badge.svg)",
+        "",
+        f"> {tagline}",
+        "",
+    ]
+    for paragraph in intros:
+        lines.extend([paragraph, ""])
+    sections = data["sections"]
+    all_items = [item for section in sections for item in section["items"]]
+    github_count = sum(1 for item in all_items if item["url"].startswith("https://github.com/"))
+    snapshot = data["updated"]
+    if zh:
+        lines.append(f"**快照日期 {snapshot}** · **{len(all_items)} 个条目** · **{len(sections)} 个分节** · **{github_count} 个 GitHub 仓库**")
+    else:
+        lines.append(f"**Snapshot {snapshot}** · **{len(all_items)} entries** · **{len(sections)} sections** · **{github_count} GitHub repositories**")
+    lines.append("")
+
+    picks = data.get("picks", [])
+    if picks:
+        lines.extend(["## 按约束选型" if zh else "## Pick by constraint", ""])
+        lines.extend(["| 你需要什么 | 从这里开始 |" if zh else "| What you need | Start with |", "| --- | --- |"])
+        names = {item["name"]: item for item in all_items}
+        for pick in picks:
+            item = names[pick["pick"]]
+            need = pick["need_zh" if zh else "need_en"]
+            lines.append(f"| {need} | [{item['name']}]({item['url']}) |")
+        lines.append("")
+
+    lines.extend(["## 目录" if zh else "## Contents", ""])
+    for section in sections:
+        heading = section["title_zh" if zh else "title_en"]
+        lines.append(f"- [{heading}](#{slug(heading)})")
+    lines.append(f"- [{'收录原则' if zh else 'Curation notes'}](#{'收录原则' if zh else 'curation-notes'})")
+    lines.append("")
+
+    for section in sections:
+        heading = section["title_zh" if zh else "title_en"]
+        intro = section["intro_zh" if zh else "intro_en"]
+        lines.extend([f"## {heading}", "", intro, ""])
+        if zh:
+            lines.extend(["| 项目 | 它解决什么 | Stars |", "| --- | --- | ---: |"])
+        else:
+            lines.extend(["| Project | What it gives you | Stars |", "| --- | --- | ---: |"])
+        for item in section["items"]:
+            desc = item["desc_zh" if zh else "desc_en"].replace("|", "\\|")
+            lines.append(f"| [{item['name']}]({item['url']}) | {desc} | {stars(item.get('stars'))} |")
+        lines.append("")
+
+    lines.extend(["## 收录原则" if zh else "## Curation notes", ""])
+    lines.extend(f"- {point}" for point in principles)
+    lines.extend(["", "## 参与贡献" if zh else "## Contributing", "", contributing, ""])
+    if zh:
+        lines.append("提交前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，并运行 `python scripts/build.py --check` 与 `python -m unittest discover -s tests -v`。")
+    else:
+        lines.append("Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR, then run `python scripts/build.py --check` and `python -m unittest discover -s tests -v`.")
+    lines.extend(["", "## License", "", "MIT — see [LICENSE](LICENSE).", ""])
+    return "\n".join(lines)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="fail if validation fails or READMEs are stale")
+    args = parser.parse_args()
+    data = load_catalog()
+    errors = validate(data)
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+    rendered = {lang: render(copy.deepcopy(data), lang) for lang in OUTPUTS}
+    if args.check:
+        stale = False
+        for lang, path in OUTPUTS.items():
+            current = path.read_text(encoding="utf-8") if path.exists() else ""
+            if current != rendered[lang]:
+                print(f"{path.name} is out of date; run python scripts/build.py", file=sys.stderr)
+                stale = True
+        if stale:
+            return 1
+        total = sum(len(section["items"]) for section in data["sections"])
+        print(f"OK: {data['repo']} has {total} entries in {len(data['sections'])} sections; READMEs are current")
+        return 0
+    for lang, path in OUTPUTS.items():
+        path.write_text(rendered[lang], encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)} ({len(rendered[lang]):,} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

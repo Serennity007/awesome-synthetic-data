@@ -1,0 +1,80 @@
+{
+  "repo": "awesome-synthetic-data",
+  "title": "Awesome Synthetic Data",
+  "tagline_en": "Generate, curate, label and evaluate synthetic datasets for LLMs and machine learning.",
+  "tagline_zh": "为 LLM 与机器学习生成、筛选、标注和评估合成数据集。",
+  "updated": "2026-12-26",
+  "intro_en": [
+    "Synthetic data is how small teams get instruction sets, preference pairs, reasoning traces and tabular fixtures without a million human labelers. It is also how models inherit self-bias, leakage and reward hacking. This list covers both the generators and the curation layer that decides what survives.",
+    "Star counts are a 2026-12-26 snapshot. Entries are grouped by production stage. Always keep seeds, prompts, teacher model versions, filters and licenses so a dataset can be reproduced or removed."
+  ],
+  "intro_zh": [
+    "合成数据让小团队也能得到指令集、偏好对、推理轨迹和表格夹具，而不必雇百万标注员；它也会让模型继承自偏差、数据泄漏和 reward hacking。本清单同时覆盖生成器与决定数据去留的筛选层。",
+    "Star 数是 2026-12-26 快照，按生产阶段分组。请保存随机种子、提示词、教师模型版本、过滤规则和许可证，让数据集可复现、可撤回。"
+  ],
+  "principles_en": [
+    "Teacher outputs are not ground truth. Always keep a human-verified or programmatically checkable evaluation set.",
+    "Record provenance: teacher model, prompt template, sampling parameters, generation date and license.",
+    "Deduplicate against train and test benchmarks; synthetic data can leak evaluation answers.",
+    "Prefer verifiable generation (unit tests, formal checks, execution) over self-reported quality when the task permits.",
+    "Human feedback and weak supervision are part of synthetic data too; label them honestly."
+  ],
+  "principles_zh": [
+    "教师模型输出不是 ground truth。始终保留人工核验或程序可检查的评测集。",
+    "记录数据来源：教师模型、提示模板、采样参数、生成日期与许可证。",
+    "对训练集与评测基准做去重；合成数据同样可能泄漏评测答案。",
+    "任务允许时优先用可验证生成（单测、形式化检查、执行结果），而不是模型自报质量。",
+    "人工反馈与弱监督也是合成数据的一部分，要如实标注来源。"
+  ],
+  "contributing_en": "One tool, dataset or paper per PR. Say what type of data it produces or curates, whether a teacher model is required, and what license or provenance metadata it includes.",
+  "contributing_zh": "每个 PR 只加一个工具、数据集或论文。说明它生成或治理哪类数据、是否需要教师模型，以及附带哪些许可证或来源元数据。",
+  "picks": [
+    {"need_en": "Build a reproducible LLM data-generation pipeline", "need_zh": "搭建可复现的 LLM 数据生成流水线", "pick": "Distilabel"},
+    {"need_en": "Clean, filter and deduplicate a massive corpus", "need_zh": "清洗、过滤并去重大规模语料", "pick": "Data-Juicer"},
+    {"need_en": "Generate preference pairs for reward modeling", "need_zh": "生成偏好对用于奖励模型", "pick": "UltraFeedback"},
+    {"need_en": "Train reasoning models on open synthetic traces", "need_zh": "用开源合成推理轨迹训练模型", "pick": "OpenThoughts-114k"},
+    {"need_en": "Create realistic synthetic tabular data", "need_zh": "生成逼真的合成表格数据", "pick": "SDV"},
+    {"need_en": "Simulate synthetic patients for health IT", "need_zh": "为医疗信息化模拟合成患者", "pick": "Synthea"},
+    {"need_en": "Label and review datasets with subject experts", "need_zh": "让领域专家标注与复核数据", "pick": "Argilla"},
+    {"need_en": "Pre-label text data with an LLM", "need_zh": "用 LLM 预标注文本数据", "pick": "Autolabel"}
+  ],
+  "sections": [
+    {"id":"generation","title_en":"Synthetic data generation and orchestration","title_zh":"合成数据生成与编排","intro_en":"Frameworks and recipes that call teacher models, run generation pipelines and emit training-ready datasets.","intro_zh":"调用教师模型、编排生成流程并产出可训练数据集的框架与配方。","items":[
+      {"name":"Distilabel","type":"framework","url":"https://github.com/argilla-io/distilabel","stars":3502,"desc_en":"Framework for scalable synthetic-data and AI-feedback pipelines built from reusable generation, filtering and scoring steps.","desc_zh":"可扩展的合成数据与 AI 反馈流水线框架，由可复用的生成、过滤和打分步骤组成。"},
+      {"name":"Bespoke Curator","type":"framework","url":"https://github.com/bespokelabsai/curator","stars":1773,"desc_en":"Synthetic-data curation library aimed at post-training and structured data extraction with async model calls and caching.","desc_zh":"面向后训练与结构化抽取的合成数据治理库，支持异步模型调用与缓存。"},
+      {"name":"Synthetic Data Kit","type":"framework","url":"https://github.com/meta-llama/synthetic-data-kit","stars":1668,"desc_en":"Meta's toolkit for generating, curating and formatting synthetic datasets for LLM fine-tuning.","desc_zh":"Meta 的合成数据工具，用于生成、整理和格式化 LLM 微调数据集。"},
+      {"name":"Self-Instruct","type":"framework","url":"https://github.com/yizhongw/self-instruct","stars":4612,"desc_en":"Original self-generated instruction pipeline: bootstraps tasks and outputs from a seed set, then filters for quality.","desc_zh":"原始自生成指令流水线：从种子集合扩展任务与输出，再过滤质量。"},
+      {"name":"Stanford Alpaca","type":"framework","url":"https://github.com/tatsu-lab/stanford_alpaca","stars":30209,"desc_en":"Code and data recipe showing how to generate instruction-following examples and fine-tune a model on them.","desc_zh":"代码与数据配方，展示如何生成指令遵循样本并用于模型微调。"},
+      {"name":"Cosmopedia","type":"repository","url":"https://github.com/huggingface/cosmopedia","stars":581,"desc_en":"Code and generation recipes for a large synthetic textbook corpus used to pretrain small language models.","desc_zh":"大型合成教材语料的代码与生成配方，用于预训练小语言模型。"},
+      {"name":"SmolLM","type":"repository","url":"https://github.com/huggingface/smollm","stars":3995,"desc_en":"Model family and data recipes including synthetic and web-curated corpora for small language models.","desc_zh":"小语言模型系列及数据配方，包含面向小模型的合成与网页整理语料。"}
+    ]},
+    {"id":"curation","title_en":"Curation, filtering and quality control","title_zh":"数据治理、过滤与质量控制","intro_en":"Processing layers that deduplicate, score, filter and review data before or after synthesis.","intro_zh":"在合成前后进行去重、打分、过滤与复核的数据处理层。","items":[
+      {"name":"Datatrove","type":"framework","url":"https://github.com/huggingface/datatrove","stars":3479,"desc_en":"Platform-agnostic pipeline blocks for large-scale text data processing, filtering and deduplication from Hugging Face.","desc_zh":"Hugging Face 的跨平台文本数据处理流水线组件，面向大规模过滤与去重。"},
+      {"name":"NeMo Curator","type":"framework","url":"https://github.com/NVIDIA-NeMo/Curator","stars":1917,"desc_en":"NVIDIA toolkit for scalable preprocessing and curation of LLM training data on GPU.","desc_zh":"NVIDIA 的 GPU 可扩展数据预处理与治理工具，用于 LLM 训练数据。"},
+      {"name":"Data-Juicer","type":"framework","url":"https://github.com/datajuicer/data-juicer","stars":7362,"desc_en":"Large collection of composable data processing operators for LLM pretraining and post-training corpora.","desc_zh":"面向 LLM 预训练与后训练语料的大量可组合数据处理算子。"},
+      {"name":"Argilla","type":"framework","url":"https://github.com/argilla-io/argilla","stars":5252,"desc_en":"Collaboration platform where engineers and domain experts build, label and review high-quality datasets.","desc_zh":"工程师与领域专家协作构建、标注和复核高质量数据集的平台。"},
+      {"name":"Cleanlab","type":"framework","url":"https://github.com/cleanlab/cleanlab","stars":11798,"desc_en":"Data-centric AI library for finding label errors, outliers and data quality issues in ML datasets.","desc_zh":"数据中心 AI 库，用于发现机器学习数据集中的标签错误、离群点和质量问题。"},
+      {"name":"Snorkel","type":"framework","url":"https://github.com/snorkel-team/snorkel","stars":6038,"desc_en":"Weak-supervision system for programmatically generating noisy training labels from labeling functions.","desc_zh":"弱监督系统，通过标注函数程序化生成带噪声的训练标签。"},
+      {"name":"Autolabel","type":"framework","url":"https://github.com/refuel-ai/autolabel","stars":2327,"desc_en":"Use LLMs to label, clean and enrich text datasets with configurable tasks and confidence settings.","desc_zh":"用 LLM 标注、清洗和丰富文本数据集，支持可配置任务与置信度。"}
+    ]},
+    {"id":"datasets","title_en":"Open synthetic datasets to study","title_zh":"可研究的开源合成数据集","intro_en":"Published instruction, dialogue, preference and reasoning corpora with papers or cards that explain generation.","intro_zh":"公开的指令、对话、偏好与推理语料，附带说明生成过程的论文或数据卡。","items":[
+      {"name":"UltraFeedback","type":"dataset","url":"https://github.com/OpenBMB/UltraFeedback","stars":374,"desc_en":"Large fine-grained preference dataset with model-generated feedback and annotations for alignment research.","desc_zh":"大规模细粒度偏好数据集，含模型生成的反馈与标注，用于对齐研究。"},
+      {"name":"UltraChat 200k","type":"dataset","url":"https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k","desc_en":"Multi-turn synthetic dialogue dataset with model-generated conversations for supervised fine-tuning.","desc_zh":"多轮合成对话数据集，用模型生成的对话做监督微调。"},
+      {"name":"OpenThoughts-114k","type":"dataset","url":"https://huggingface.co/datasets/open-thoughts/OpenThoughts-114k","desc_en":"Open synthetic reasoning dataset with chain-of-thought traces and verifiable answers for reasoning-model training.","desc_zh":"开源合成推理数据集，含思维链与可验证答案，用于推理模型训练。"},
+      {"name":"TinyStories","type":"dataset","url":"https://huggingface.co/datasets/roneneldan/TinyStories","desc_en":"Synthetic short stories showing that small models can learn coherent English from constrained synthetic text.","desc_zh":"合成短篇故事集，表明小模型可从受限合成文本学会连贯英语。"}
+    ]},
+    {"id":"tabular","title_en":"Tabular, relational and health data simulators","title_zh":"表格、关系型与医疗数据模拟","intro_en":"Synthetic data tools outside LLM text: structured records, privacy-preserving generators and simulated populations.","intro_zh":"LLM 文本之外的合成数据工具：结构化记录、隐私保护生成器与模拟人群。","items":[
+      {"name":"SDV","type":"repository","url":"https://github.com/sdv-dev/SDV","stars":3622,"desc_en":"Synthetic Data Vault: models relational and tabular datasets and samples realistic synthetic database rows.","desc_zh":"Synthetic Data Vault：对关系型与表格数据建模，并采样逼真的合成记录。"},
+      {"name":"MostlyAI","type":"repository","url":"https://github.com/mostly-ai/mostlyai","stars":808,"desc_en":"Synthetic data SDK for generating privacy-friendly tabular and sequential datasets.","desc_zh":"合成数据 SDK，用于生成隐私友好的表格与序列数据集。"},
+      {"name":"FG Data Synthetic","type":"repository","url":"https://github.com/Data-Centric-AI-Community/fg-data-synthetic","stars":1661,"desc_en":"Synthetic generators for tabular and time-series data from the Data-Centric AI Community.","desc_zh":"Data-Centric AI 社区的表格与时序合成数据生成器。"},
+      {"name":"Gretel Synthetics","type":"repository","url":"https://github.com/gretelai/gretel-synthetics","stars":683,"desc_en":"Synthetic data generators for structured and unstructured text, including differentially private options; archived repository.","desc_zh":"面向结构化与非结构化文本的合成数据生成器，含差分隐私选项；仓库已归档。"},
+      {"name":"Synthea","type":"repository","url":"https://github.com/synthetichealth/synthea","stars":3536,"desc_en":"Synthetic patient population simulator producing longitudinal health records for research and software testing.","desc_zh":"合成患者人群模拟器，生成纵向健康记录用于研究与软件测试。"}
+    ]},
+    {"id":"papers","title_en":"Foundational papers","title_zh":"基础论文","intro_en":"Classic recipes for self-generated instructions, explained traces and small-model synthetic corpora.","intro_zh":"自生成指令、解释轨迹和小模型合成语料的经典配方。","items":[
+      {"name":"Self-Instruct: Aligning Language Models with Self-Generated Instructions","type":"paper","url":"https://arxiv.org/abs/2212.10560","desc_en":"Introduces the seed-task expansion, generation and filtering loop behind many instruction datasets.","desc_zh":"提出种子任务扩展、生成与过滤循环，是许多指令数据集的源头。"},
+      {"name":"Orca: Progressive Learning from Complex Explanation Traces of GPT-4","type":"paper","url":"https://arxiv.org/abs/2306.02707","desc_en":"Trains smaller models on rich GPT-4 explanation traces, reflecting on teacher reasoning rather than answers only.","desc_zh":"用 GPT-4 的复杂解释轨迹训练小模型，学习教师推理过程而非只学答案。"},
+      {"name":"Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes","type":"paper","url":"https://arxiv.org/abs/2305.02301","desc_en":"Extracts rationales from LLMs and uses them as multi-task supervision to train smaller task models.","desc_zh":"从 LLM 抽取推理依据，作为多任务监督训练更小的任务模型。"},
+      {"name":"TinyStories: How Small Can Language Models Be and Still Speak Coherent English?","type":"paper","url":"https://arxiv.org/abs/2305.07759","desc_en":"Defines a synthetic story distribution and studies the emergence of coherence in tiny language models.","desc_zh":"定义合成故事分布，研究极小的语言模型中连贯性的涌现。"}
+    ]}
+  ]
+}
