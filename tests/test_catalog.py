@@ -34,8 +34,8 @@ class CatalogTests(unittest.TestCase):
         for lang, path in build.OUTPUTS.items():
             self.assertEqual(path.read_text(encoding="utf-8"), build.render(self.data, lang), path.name)
 
-    def test_readmes_link_the_eight_part_series(self) -> None:
-        self.assertEqual(len(build.SERIES), 8)
+    def test_readmes_link_the_eleven_part_series(self) -> None:
+        self.assertEqual(len(build.SERIES), 11)
         for lang, path in build.OUTPUTS.items():
             text = path.read_text(encoding="utf-8")
             for entry in build.SERIES:

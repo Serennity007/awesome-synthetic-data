@@ -27,7 +27,7 @@ Star counts are a 2026-12-26 snapshot. Entries are grouped by production stage. 
 
 ## The AI Builder series
 
-This list is one of eight AI Builder collections, covering the layers of building AI systems from local runtimes and protocols to autonomous research and time-series foundation models:
+This list is one of eleven AI Builder collections, covering the layers of building AI systems from local runtimes, skills and harnesses to memory, evaluation, time series and autonomous research:
 
 | Collection | Focus |
 | --- | --- |
@@ -39,6 +39,9 @@ This list is one of eight AI Builder collections, covering the layers of buildin
 | [Synthetic Data](https://github.com/Serennity007/awesome-synthetic-data) | Generation, curation, open datasets and tabular/health simulation |
 | [Agent Protocols](https://github.com/Serennity007/awesome-agent-protocols) | MCP, A2A, ACP, AG-UI, AP2 specifications, SDKs and frameworks |
 | [Time Series Foundation Models](https://github.com/Serennity007/awesome-time-series-foundation-models) | Pretrained forecasters, probabilistic baselines, libraries and benchmarks |
+| [Agent Skills](https://github.com/Serennity007/awesome-agent-skill-packs) | SKILL.md packs for engineering, design, research, security and knowledge work |
+| [Agent Harnesses](https://github.com/Serennity007/awesome-agent-harnesses) | Coding-agent runtimes, fleets, remote control, guardrails and DeepSeek Harness ecosystem |
+| [Context Engineering](https://github.com/Serennity007/awesome-context-engineering) | Token compression, persistent context, codebase graphs, retrieval and spec-driven workflows |
 
 ## Contents
 

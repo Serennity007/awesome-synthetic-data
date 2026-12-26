@@ -30,6 +30,12 @@ SERIES = [
      "focus_en": "MCP, A2A, ACP, AG-UI, AP2 specifications, SDKs and frameworks", "focus_zh": "MCP、A2A、ACP、AG-UI、AP2 规范、SDK 与框架"},
     {"name_en": "Time Series Foundation Models", "name_zh": "时间序列基础模型", "url": "https://github.com/Serennity007/awesome-time-series-foundation-models",
      "focus_en": "Pretrained forecasters, probabilistic baselines, libraries and benchmarks", "focus_zh": "预训练预测模型、概率基线、工具库与基准"},
+    {"name_en": "Agent Skills", "name_zh": "Agent Skills", "url": "https://github.com/Serennity007/awesome-agent-skill-packs",
+     "focus_en": "SKILL.md packs for engineering, design, research, security and knowledge work", "focus_zh": "工程、设计、科研、安全与知识工作的 SKILL.md 技能包"},
+    {"name_en": "Agent Harnesses", "name_zh": "Agent Harness", "url": "https://github.com/Serennity007/awesome-agent-harnesses",
+     "focus_en": "Coding-agent runtimes, fleets, remote control, guardrails and DeepSeek Harness ecosystem", "focus_zh": "编码 Agent 运行时、集群、远程控制、护栏与 DeepSeek Harness 生态"},
+    {"name_en": "Context Engineering", "name_zh": "上下文工程", "url": "https://github.com/Serennity007/awesome-context-engineering",
+     "focus_en": "Token compression, persistent context, codebase graphs, retrieval and spec-driven workflows", "focus_zh": "token 压缩、持久上下文、代码库图谱、检索与规格驱动工作流"},
 ]
 
 
@@ -148,9 +154,9 @@ def render(data: dict, lang: str) -> str:
 
     lines.extend(["## AI Builder 系列" if zh else "## The AI Builder series", ""])
     if zh:
-        lines.append("本清单是 AI Builder 八个合集之一，从本地运行、推理与科研，到协议互操作与时间序列基础模型，覆盖构建 AI 系统的主要层：")
+        lines.append("本清单是 AI Builder 十一个合集之一，从本地运行、协议、技能与 Harness，到推理、记忆、上下文、评测、合成数据、时间序列与自主科研，覆盖构建 AI 系统的主要层：")
     else:
-        lines.append("This list is one of eight AI Builder collections, covering the layers of building AI systems from local runtimes and protocols to autonomous research and time-series foundation models:")
+        lines.append("This list is one of eleven AI Builder collections, covering the layers of building AI systems from local runtimes, skills and harnesses to memory, evaluation, time series and autonomous research:")
     lines.append("")
     lines.extend(["| 合集 | 关注点 |" if zh else "| Collection | Focus |", "| --- | --- |"])
     for entry in SERIES:
