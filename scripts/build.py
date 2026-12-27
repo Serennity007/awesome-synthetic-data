@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "catalog.json"
 OUTPUTS = {"en": ROOT / "README.md", "zh": ROOT / "README.zh-CN.md"}
-ALLOWED_TYPES = {"repository", "benchmark", "paper", "dataset", "framework", "observability"}
+ALLOWED_TYPES = {"repository", "benchmark", "paper", "dataset", "framework", "observability", "application"}
 SERIES = [
     {"name_en": "Agent Memory", "name_zh": "Agent 记忆", "url": "https://github.com/Serennity007/awesome-agent-memory",
      "focus_en": "Memory layers, temporal graphs, benchmarks and papers", "focus_zh": "记忆层、时序图谱、基准与论文"},
@@ -36,6 +36,10 @@ SERIES = [
      "focus_en": "Coding-agent runtimes, fleets, remote control, guardrails and DeepSeek Harness ecosystem", "focus_zh": "编码 Agent 运行时、集群、远程控制、护栏与 DeepSeek Harness 生态"},
     {"name_en": "Context Engineering", "name_zh": "上下文工程", "url": "https://github.com/Serennity007/awesome-context-engineering",
      "focus_en": "Token compression, persistent context, codebase graphs, retrieval and spec-driven workflows", "focus_zh": "token 压缩、持久上下文、代码库图谱、检索与规格驱动工作流"},
+    {"name_en": "Generative UI", "name_zh": "生成式 UI", "url": "https://github.com/Serennity007/awesome-generative-ui",
+     "focus_en": "Agent frontends, generative UI protocols, design-engineering components and AI design workspaces", "focus_zh": "Agent 前端、生成式 UI 协议、设计工程组件与 AI 设计工作台"},
+    {"name_en": "AI Creative Production", "name_zh": "AI 创作生产", "url": "https://github.com/Serennity007/awesome-ai-creative-production",
+     "focus_en": "Agentic video pipelines, code-driven film craft, generative video/audio models and creative runtimes", "focus_zh": "Agent 视频流水线、代码驱动影视工艺、生成式视频/音频模型与创作运行时"},
 ]
 
 
@@ -154,9 +158,9 @@ def render(data: dict, lang: str) -> str:
 
     lines.extend(["## AI Builder 系列" if zh else "## The AI Builder series", ""])
     if zh:
-        lines.append("本清单是 AI Builder 十一个合集之一，从本地运行、协议、技能与 Harness，到推理、记忆、上下文、评测、合成数据、时间序列与自主科研，覆盖构建 AI 系统的主要层：")
+        lines.append("本清单是 AI Builder 十三个合集之一，从本地运行、协议、技能、Harness 与生成式界面，到创作生产、推理、记忆、上下文、评测、合成数据、时间序列与自主科研，覆盖构建 AI 系统的主要层：")
     else:
-        lines.append("This list is one of eleven AI Builder collections, covering the layers of building AI systems from local runtimes, skills and harnesses to memory, evaluation, time series and autonomous research:")
+        lines.append("This list is one of thirteen AI Builder collections, covering the layers of building AI systems from local runtimes, skills, harnesses and generative interfaces to creative production, memory, evaluation, time series and autonomous research:")
     lines.append("")
     lines.extend(["| 合集 | 关注点 |" if zh else "| Collection | Focus |", "| --- | --- |"])
     for entry in SERIES:

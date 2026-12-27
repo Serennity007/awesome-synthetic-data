@@ -27,7 +27,7 @@ Star counts are a 2026-12-26 snapshot. Entries are grouped by production stage. 
 
 ## The AI Builder series
 
-This list is one of eleven AI Builder collections, covering the layers of building AI systems from local runtimes, skills and harnesses to memory, evaluation, time series and autonomous research:
+This list is one of thirteen AI Builder collections, covering the layers of building AI systems from local runtimes, skills, harnesses and generative interfaces to creative production, memory, evaluation, time series and autonomous research:
 
 | Collection | Focus |
 | --- | --- |
@@ -42,6 +42,8 @@ This list is one of eleven AI Builder collections, covering the layers of buildi
 | [Agent Skills](https://github.com/Serennity007/awesome-agent-skill-packs) | SKILL.md packs for engineering, design, research, security and knowledge work |
 | [Agent Harnesses](https://github.com/Serennity007/awesome-agent-harnesses) | Coding-agent runtimes, fleets, remote control, guardrails and DeepSeek Harness ecosystem |
 | [Context Engineering](https://github.com/Serennity007/awesome-context-engineering) | Token compression, persistent context, codebase graphs, retrieval and spec-driven workflows |
+| [Generative UI](https://github.com/Serennity007/awesome-generative-ui) | Agent frontends, generative UI protocols, design-engineering components and AI design workspaces |
+| [AI Creative Production](https://github.com/Serennity007/awesome-ai-creative-production) | Agentic video pipelines, code-driven film craft, generative video/audio models and creative runtimes |
 
 ## Contents
 
